@@ -1,0 +1,95 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Disease Prediction System</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            background: #f4f6f9;
+        }
+
+        .container {
+            width: 800px;
+            margin: auto;
+            margin-top: 30px;
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+        }
+
+        h1 {
+            text-align: center;
+        }
+
+        .symptoms-box {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        .symptom {
+            background: #f1f1f1;
+            padding: 8px;
+            border-radius: 5px;
+        }
+
+        button {
+            margin-top: 20px;
+            padding: 12px;
+            width: 100%;
+            background: #007bff;
+            color: white;
+            border: none;
+            font-size: 16px;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        .result {
+            margin-top: 20px;
+            padding: 15px;
+            background: #d4edda;
+            border-radius: 5px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Disease Prediction System</h1>
+
+    <form action="/predict" method="post">
+
+        <h3>Select Symptoms:</h3>
+
+        <div class="symptoms-box">
+
+            {% for symptom in symptoms %}
+            <div class="symptom">
+                <input type="checkbox" name="symptoms" value="{{ symptom }}">
+                {{ symptom.replace('_',' ') }}
+            </div>
+            {% endfor %}
+
+        </div>
+
+        <button type="submit">Predict Disease</button>
+
+    </form>
+
+    {% if prediction %}
+    <div class="result">
+        <h2>Predicted Disease:</h2>
+        <h3>{{ prediction }}</h3>
+    </div>
+    {% endif %}
+
+</div>
+
+</body>
+</html>
